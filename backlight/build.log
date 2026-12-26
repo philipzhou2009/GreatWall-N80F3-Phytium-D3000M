@@ -1,0 +1,67 @@
+make: Entering directory '/home/philip/Documents/deepseek-harness/default-workspace/d3000m-backlight/src/dc_driver'
+make -C /lib/modules/6.6.0.6.6-d3000m-v13/build M=/home/philip/Documents/deepseek-harness/default-workspace/d3000m-backlight/src/dc_driver W=1 CONFIG_DRM_PHYTIUM=m  CONFIG_PHYTIUM_CHIP_FTD330=y  CONFIG_PHYTIUM_DCFTD330_0x31b=  CONFIG_PHYTIUM_DCFTD330_0x311=  CONFIG_PHYTIUM_DCFTD330_0x310=  CONFIG_PHYTIUM_DCFTD330_0x30b=  CONFIG_PHYTIUM_DCFTD330_0x331=  CONFIG_PHYTIUM_DCFTD330_0x335=  CONFIG_PHYTIUM_MMU=y  CONFIG_PHYTIUM_DEC=y  CONFIG_PHYTIUM_WRITEBACK=n  CONFIG_PHYTIUM_PCIE=n  CONFIG_PHYTIUM_VIRTUAL_DISPLAY=n  CONFIG_PHYTIUM_NCC=y  CONFIG_PHYTIUM_CHANGE_PIXCLK=y  CONFIG_PHYTIUM_FBDEV_ON=y  CONFIG_PHYTIUM_LANE_TRAIN=y  CONFIG_PHYTIUM_POWER_OPERATION=y  CONFIG_PHYTIUM_EDP_BL=y  CONFIG_PHYTIUM_PSR=y  CONFIG_PHYTIUM_PSR_SF_UPDATE=n  CONFIG_PHYTIUM_LOW_FPS=y \
+                EXTRA_CFLAGS=" -DCONFIG_PHYTIUM_CHIP_FTD330              -DCONFIG_PHYTIUM_MMU  -DCONFIG_PHYTIUM_DEC        -DCONFIG_PHYTIUM_NCC  -DCONFIG_PHYTIUM_CHANGE_PIXCLK  -DCONFIG_PHYTIUM_FBDEV_ON  -DCONFIG_PHYTIUM_LANE_TRAIN  -DCONFIG_PHYTIUM_POWER_OPERATION  -DCONFIG_PHYTIUM_EDP_BL  -DCONFIG_PHYTIUM_PSR    -DCONFIG_PHYTIUM_LOW_FPS" \
+                KBUILD_EXTRA_SYMBOLS="" modules
+make[1]: Entering directory '/usr/src/linux-headers-6.6.0.6.6-d3000m-v13'
+warning: the compiler differs from the one used to build the kernel
+  The kernel was built by: gcc (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0
+  You are using:           gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+  CC [M]  /home/philip/Documents/deepseek-harness/default-workspace/d3000m-backlight/src/dc_driver/phytium/ftd330_crtc.o
+  CC [M]  /home/philip/Documents/deepseek-harness/default-workspace/d3000m-backlight/src/dc_driver/phytium/ftd330_drv.o
+  CC [M]  /home/philip/Documents/deepseek-harness/default-workspace/d3000m-backlight/src/dc_driver/phytium/ftd330_fb.o
+  CC [M]  /home/philip/Documents/deepseek-harness/default-workspace/d3000m-backlight/src/dc_driver/phytium/ftd330_gem.o
+  CC [M]  /home/philip/Documents/deepseek-harness/default-workspace/d3000m-backlight/src/dc_driver/phytium/ftd330_plane.o
+  CC [M]  /home/philip/Documents/deepseek-harness/default-workspace/d3000m-backlight/src/dc_driver/phytium/ftd330_dc_lut.o
+  CC [M]  /home/philip/Documents/deepseek-harness/default-workspace/d3000m-backlight/src/dc_driver/phytium/ftd330_dc_scale.o
+  CC [M]  /home/philip/Documents/deepseek-harness/default-workspace/d3000m-backlight/src/dc_driver/phytium/ftd330_dc_property.o
+  CC [M]  /home/philip/Documents/deepseek-harness/default-workspace/d3000m-backlight/src/dc_driver/phytium/ftd330_dc_drm_property.o
+/home/philip/Documents/deepseek-harness/default-workspace/d3000m-backlight/src/dc_driver/phytium/ftd330_dc_property.c: In function ‘ftd330_dc_deinitialize_property_states’:
+/home/philip/Documents/deepseek-harness/default-workspace/d3000m-backlight/src/dc_driver/phytium/ftd330_dc_property.c:78:24: warning: the comparison will always evaluate as ‘true’ for the address of ‘pool’ will never be NULL [-Waddress]
+   78 |         if (!states || !states->mem.pool)
+      |                        ^
+In file included from /home/philip/Documents/deepseek-harness/default-workspace/d3000m-backlight/src/dc_driver/phytium/ftd330_dc_property.c:6:
+/home/philip/Documents/deepseek-harness/default-workspace/d3000m-backlight/src/dc_driver/phytium/ftd330_dc_property.h:147:12: note: ‘pool’ declared here
+  147 |         u8 pool[FTD330_DC_MAX_PROPERTY_STATE_MEM_MAX_SIZE];
+      |            ^~~~
+  CC [M]  /home/philip/Documents/deepseek-harness/default-workspace/d3000m-backlight/src/dc_driver/phytium/ftd330_simple_enc.o
+  CC [M]  /home/philip/Documents/deepseek-harness/default-workspace/d3000m-backlight/src/dc_driver/phytium/phytium_dp.o
+  CC [M]  /home/philip/Documents/deepseek-harness/default-workspace/d3000m-backlight/src/dc_driver/phytium/ftd330_dp.o
+  CC [M]  /home/philip/Documents/deepseek-harness/default-workspace/d3000m-backlight/src/dc_driver/phytium/phytium_se_communicate.o
+  CC [M]  /home/philip/Documents/deepseek-harness/default-workspace/d3000m-backlight/src/dc_driver/phytium/phytium_panel.o
+  CC [M]  /home/philip/Documents/deepseek-harness/default-workspace/d3000m-backlight/src/dc_driver/phytium/phytium_edp_pwm.o
+  CC [M]  /home/philip/Documents/deepseek-harness/default-workspace/d3000m-backlight/src/dc_driver/phytium/phytium_psr.o
+  CC [M]  /home/philip/Documents/deepseek-harness/default-workspace/d3000m-backlight/src/dc_driver/phytium/phytium_vrr.o
+  CC [M]  /home/philip/Documents/deepseek-harness/default-workspace/d3000m-backlight/src/dc_driver/phytium/phytium_dp_debugfs.o
+  CC [M]  /home/philip/Documents/deepseek-harness/default-workspace/d3000m-backlight/src/dc_driver/phytium/phytium_parse_bios.o
+  CC [M]  /home/philip/Documents/deepseek-harness/default-workspace/d3000m-backlight/src/dc_driver/phytium/FTD330/info/phytium_dc_info.o
+  CC [M]  /home/philip/Documents/deepseek-harness/default-workspace/d3000m-backlight/src/dc_driver/phytium/FTD330/ftd330_dc_hw.o
+  CC [M]  /home/philip/Documents/deepseek-harness/default-workspace/d3000m-backlight/src/dc_driver/phytium/FTD330/ftd330_dc.o
+  CC [M]  /home/philip/Documents/deepseek-harness/default-workspace/d3000m-backlight/src/dc_driver/phytium/FTD330/preprocess/ftd330_dc_plane_blender.o
+  CC [M]  /home/philip/Documents/deepseek-harness/default-workspace/d3000m-backlight/src/dc_driver/phytium/FTD330/preprocess/ftd330_dc_preprocess.o
+  CC [M]  /home/philip/Documents/deepseek-harness/default-workspace/d3000m-backlight/src/dc_driver/phytium/FTD330/postprocess/ftd330_dc_postprocess.o
+/home/philip/Documents/deepseek-harness/default-workspace/d3000m-backlight/src/dc_driver/phytium/FTD330/preprocess/ftd330_dc_preprocess.c: In function ‘gamut_map_check’:
+/home/philip/Documents/deepseek-harness/default-workspace/d3000m-backlight/src/dc_driver/phytium/FTD330/preprocess/ftd330_dc_preprocess.c:328:21: warning: the comparison will always evaluate as ‘true’ for the address of ‘coef’ will never be NULL [-Waddress]
+  328 |                 if (!gamut_map->coef || !sizeof(gamut_map->coef) ||
+      |                     ^
+In file included from /home/philip/Documents/deepseek-harness/default-workspace/d3000m-backlight/src/dc_driver/phytium/ftd330_type.h:16,
+                 from /home/philip/Documents/deepseek-harness/default-workspace/d3000m-backlight/src/dc_driver/phytium/FTD330/preprocess/ftd330_dc_preprocess.h:9,
+                 from /home/philip/Documents/deepseek-harness/default-workspace/d3000m-backlight/src/dc_driver/phytium/FTD330/preprocess/ftd330_dc_preprocess.c:6:
+/home/philip/Documents/deepseek-harness/default-workspace/d3000m-backlight/src/dc_driver/include/uapi/drm/ftd330_drm.h:704:15: note: ‘coef’ declared here
+  704 |         __s32 coef[FTD330_MAX_GAMUT_COEF_NUM];
+      |               ^~~~
+/home/philip/Documents/deepseek-harness/default-workspace/d3000m-backlight/src/dc_driver/phytium/FTD330/preprocess/ftd330_dc_preprocess.c: In function ‘gamut_map_config_hw’:
+/home/philip/Documents/deepseek-harness/default-workspace/d3000m-backlight/src/dc_driver/phytium/FTD330/preprocess/ftd330_dc_preprocess.c:350:21: warning: the comparison will always evaluate as ‘true’ for the address of ‘coef’ will never be NULL [-Waddress]
+  350 |                 if (!gamut_map->coef) {
+      |                     ^
+/home/philip/Documents/deepseek-harness/default-workspace/d3000m-backlight/src/dc_driver/include/uapi/drm/ftd330_drm.h:704:15: note: ‘coef’ declared here
+  704 |         __s32 coef[FTD330_MAX_GAMUT_COEF_NUM];
+      |               ^~~~
+  CC [M]  /home/philip/Documents/deepseek-harness/default-workspace/d3000m-backlight/src/dc_driver/phytium/ftd330_dc_mmu.o
+  CC [M]  /home/philip/Documents/deepseek-harness/default-workspace/d3000m-backlight/src/dc_driver/phytium/FTD330/ftd330_dc_dec.o
+  CC [M]  /home/philip/Documents/deepseek-harness/default-workspace/d3000m-backlight/src/dc_driver/phytium/phytium_fbdev.o
+  LD [M]  /home/philip/Documents/deepseek-harness/default-workspace/d3000m-backlight/src/dc_driver/phytium/ftd330-drm-dc.o
+  MODPOST /home/philip/Documents/deepseek-harness/default-workspace/d3000m-backlight/src/dc_driver/Module.symvers
+  CC [M]  /home/philip/Documents/deepseek-harness/default-workspace/d3000m-backlight/src/dc_driver/phytium/ftd330-drm-dc.mod.o
+  LD [M]  /home/philip/Documents/deepseek-harness/default-workspace/d3000m-backlight/src/dc_driver/phytium/ftd330-drm-dc.ko
+make[1]: Leaving directory '/usr/src/linux-headers-6.6.0.6.6-d3000m-v13'
+make: Leaving directory '/home/philip/Documents/deepseek-harness/default-workspace/d3000m-backlight/src/dc_driver'

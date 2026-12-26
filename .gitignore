@@ -1,0 +1,9 @@
+# Kernel module build artifacts produced by backlight/build.sh
+*.o
+*.o.*
+*.cmd
+*.mod
+*.mod.c
+*.symvers
+*.order
+.tmp_versions/

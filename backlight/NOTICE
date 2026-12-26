@@ -1,0 +1,13 @@
+The files under src/dc_driver are the Phytium D3000M FTD330 display
+controller driver, version 1.1.2.
+
+Copyright (C) 2021-2025 Phytium Technology Co., Ltd.
+Licensed under GPL-2.0 (see the SPDX headers in each source file).
+
+Source:
+  https://github.com/coolsnowwolf/lede/tree/daf8010c3274ad52bd1e83b51cf9d16ed0860451/package/kernel/phytium-d3000m/src/dc_driver
+which imports Phytium's "phytium-d3000m-drivers" source at commit
+  76e06c2f46ef8b29ca509dd9b67e3a9c87533051
+
+The driver was built unmodified against the installed
+linux-headers-6.6.0.6.6-d3000m-v13.

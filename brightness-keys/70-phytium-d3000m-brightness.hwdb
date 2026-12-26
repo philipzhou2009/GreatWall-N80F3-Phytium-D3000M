@@ -1,0 +1,14 @@
+# Great Wall D3000M (Phytium) internal AT keyboard brightness keys.
+#
+# The firmware emits extended scancodes e0 41 and e0 43.  On this board
+# e0 41 behaves as brightness-up and e0 43 as brightness-down (verified by
+# testing).  The atkbd driver reports them to the input layer as the
+# "compat" scancodes c1 and c3 (the kernel log says
+# "Unknown key pressed ... code 0xc1/0xc3").
+#
+# EVIOCSKEYCODE / hwdb uses the input-layer scancode, hence c1/c3 here.
+# The console tool setkeycodes takes e041/e043 and converts them to c1/c3
+# internally before issuing the ioctl.
+evdev:atkbd:dmi:bvn*:bvr*:bd*:svnGreatWall*:pnGW-*:pvr*
+ KEYBOARD_KEY_c1=brightnessup
+ KEYBOARD_KEY_c3=brightnessdown
