@@ -1,0 +1,151 @@
+#!/usr/bin/env bash
+#
+# Switch the ibus-rime candidate list between horizontal and vertical.
+#
+# Usage:
+#   rime-candidates                toggle (default)
+#   rime-candidates horizontal     横排
+#   rime-candidates vertical       竖排
+#   rime-candidates apply          apply the setting from ibus_rime.custom.yaml
+#   rime-candidates status         show the current setting
+#
+# ibus-rime reads style/horizontal from its compiled config
+# (~/.config/ibus/rime/build/ibus_rime.yaml). The source of truth is the
+# user patch ~/.config/ibus/rime/ibus_rime.custom.yaml, so this command
+# updates both and restarts IBus to make the change take effect.
+
+set -euo pipefail
+
+CONF_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/ibus/rime"
+CUSTOM="$CONF_DIR/ibus_rime.custom.yaml"
+BUILD="$CONF_DIR/build/ibus_rime.yaml"
+
+usage() {
+  cat <<'EOF'
+Usage: rime-candidates [horizontal|vertical|toggle|apply|status]
+
+  horizontal   候选词横排 (style/horizontal: true)
+  vertical     候选词竖排 (style/horizontal: false)
+  toggle       switch between the two (default)
+  apply        apply the orientation already set in ibus_rime.custom.yaml
+  status       show the current setting
+EOF
+}
+
+read_custom() {
+  [ -f "$CUSTOM" ] || return 0
+  grep -E '^[[:space:]]*style/horizontal:' "$CUSTOM" 2>/dev/null |
+    tail -n 1 |
+    sed -E 's/^[^:]*:[[:space:]]*([^#[:space:]]+).*/\1/'
+}
+
+read_build() {
+  [ -f "$BUILD" ] || return 0
+  awk '
+    /^style:[[:space:]]*$/ { in_style = 1; next }
+    in_style && /^[^[:space:]]/ { in_style = 0 }
+    in_style && /^[[:space:]]+horizontal:/ {
+      sub(/^[[:space:]]+horizontal:[[:space:]]*/, "")
+      sub(/[[:space:]]*#.*/, "")
+      print
+      exit
+    }
+  ' "$BUILD"
+}
+
+write_custom() {
+  local value="$1"
+  mkdir -p "$CONF_DIR"
+  if [ ! -f "$CUSTOM" ]; then
+    cat > "$CUSTOM" <<EOF
+# ibus-rime 界面设置
+# 候选词方向：true = 横排，false = 竖排
+# 推荐用 rime-candidates 命令切换。
+patch:
+  style/horizontal: $value
+EOF
+  elif grep -qE '^[[:space:]]*style/horizontal:' "$CUSTOM"; then
+    sed -i -E "s#^([[:space:]]*style/horizontal:[[:space:]]*)[^#[:space:]]+#\1$value#" "$CUSTOM"
+  elif grep -qE '^patch:[[:space:]]*$' "$CUSTOM"; then
+    sed -i -E "/^patch:[[:space:]]*\$/a\\  style/horizontal: $value" "$CUSTOM"
+  else
+    printf '\npatch:\n  style/horizontal: %s\n' "$value" >> "$CUSTOM"
+  fi
+}
+
+write_build() {
+  local value="$1"
+  [ -f "$BUILD" ] || return 0
+  sed -i -E "s#^([[:space:]]+horizontal:[[:space:]]*)[^#[:space:]]+#\1$value#" "$BUILD"
+}
+
+reload_ibus() {
+  if command -v ibus >/dev/null 2>&1 && pgrep -x ibus-daemon >/dev/null 2>&1; then
+    timeout 20 ibus restart >/dev/null 2>&1 || true
+    sleep 1
+  fi
+}
+
+label() {
+  if [ "$1" = "true" ]; then
+    printf '横排'
+  else
+    printf '竖排'
+  fi
+}
+
+case "${1:-toggle}" in
+  horizontal) value=true ;;
+  vertical) value=false ;;
+  toggle)
+    current="$(read_custom)"
+    [ -n "$current" ] || current="$(read_build)"
+    if [ "$current" = "true" ]; then
+      value=false
+    else
+      value=true
+    fi
+    ;;
+  apply)
+    value="$(read_custom)"
+    if [ -z "$value" ]; then
+      echo "没有找到 style/horizontal 设置；请先运行 rime-candidates horizontal 或 vertical。" >&2
+      exit 1
+    fi
+    case "$value" in
+      true|false) ;;
+      *) echo "无效的设置值：$value（应为 true 或 false）" >&2; exit 1 ;;
+    esac
+    current="$(read_build)"
+    if [ -z "$current" ]; then
+      echo "Rime 还没有生成候选窗配置；切换到 Rime 输入一次后会自动使用该设置。"
+      exit 0
+    fi
+    if [ "$current" = "$value" ]; then
+      echo "候选词已经是 $(label "$value")（style/horizontal: $value）"
+      exit 0
+    fi
+    write_build "$value"
+    reload_ibus
+    echo "已应用：$(label "$value")（style/horizontal: $value）"
+    exit 0
+    ;;
+  status)
+    echo "ibus_rime.custom.yaml: style/horizontal = $(read_custom)"
+    echo "build/ibus_rime.yaml:   horizontal = $(read_build)"
+    exit 0
+    ;;
+  -h|--help)
+    usage
+    exit 0
+    ;;
+  *)
+    usage >&2
+    exit 2
+    ;;
+esac
+
+write_custom "$value"
+write_build "$value"
+reload_ibus
+echo "候选词已设置为 $(label "$value")（style/horizontal: $value）"

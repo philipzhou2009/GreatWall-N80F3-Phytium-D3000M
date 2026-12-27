@@ -21,13 +21,15 @@ Out of the box this machine has three problems:
    (`PHYT0049`, FTV310) have no driver in the Ubuntu kernel, so the desktop
    falls back to software rendering.
 
-This repository contains the fixes, packaged with installers:
+This repository contains the fixes, packaged with installers, plus an optional
+Chinese input package:
 
 | Fix | Package | What it does |
 | --- | --- | --- |
 | Backlight | [`backlight/`](../backlight/) | Standalone Phytium FTD330 display controller driver (v1.1.2), prebuilt for `6.6.0.6.6-d3000m-v13`, with sources and build script. Provides `/sys/class/backlight/phytium_bl0`. |
 | Brightness keys | [`brightness-keys/`](../brightness-keys/) | udev hwdb rule mapping the internal keyboard's `c1`/`c3` scancodes to brightness up/down. |
 | 3D acceleration | [`gpu-drivers/`](../gpu-drivers/) | Phytium vendor package `phytium-d3000m-gpu-drivers 1.1.24.4` (FTG340 GPU + FTV310 VPU + FTD330 DC kernel modules, DKMS-built, plus EGL/GLES/Vulkan/OpenCL userspace). It also provides the backlight, via its own FTD330 DC driver. |
+| Chinese input (optional) | [`chinese-input/`](../chinese-input/) | Rime on IBus, offline Chinese voice dictation (SenseVoice), and a horizontal/vertical candidate switcher. Not related to the display/GPU fixes. |
 
 ## Which package do you need?
 
@@ -110,6 +112,22 @@ Expected after this path:
 ls /sys/class/backlight/         # phytium_bl0
 modinfo -F version ftd330_drm_dc # 1.1.2
 ```
+
+### Optional — Chinese input (Rime) + offline voice
+
+Independent of the display options above. Run it as your normal user (the
+installer calls `sudo` for apt itself):
+
+```bash
+cd chinese-input
+./install.sh
+```
+
+This installs Rime on IBus, an offline SenseVoice voice-dictation environment
+and the `rime-candidates` helper, and sets the candidate list to horizontal.
+Press `Super+Space` for Chinese (Rime) and `Super+Alt+V` for voice input. See
+[`chinese-input/README.md`](../chinese-input/README.md) for the candidate
+orientation switcher and details.
 
 ## Install order
 
@@ -209,6 +227,9 @@ driver as above. The original firmware `efifb` setup is restored.
   The standalone module was built with Ubuntu 24.04's GCC 13.3 against the
   vendor kernel headers built with GCC 11.4; this kernel has
   `CONFIG_MODULE_SIG` unset.
+- Chinese voice dictation on GNOME Wayland copies the text to the clipboard
+  instead of pasting it; press `Ctrl+V` in the target window. On X11 it pastes
+  automatically.
 
 ## Licensing and provenance
 
@@ -222,3 +243,7 @@ driver as above. The original firmware `efifb` setup is restored.
   redistributing this binary.
 - The helper scripts and documentation in this repository are provided to
   document and apply these fixes on this specific laptop model.
+- `chinese-input/` installs third-party software at install time: ibus-rime
+  (GPL-3.0-or-later), sherpa-onnx (Apache-2.0) and the SenseVoice model (see its
+  upstream model card). None of those binaries are bundled in this repository;
+  the directory contains only install scripts and documentation.
